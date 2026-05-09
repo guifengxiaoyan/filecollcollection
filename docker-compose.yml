@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    container_name: file-collection
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./data:/app/instance
+    environment:
+      - SECRET_KEY=${SECRET_KEY}
+      - DEFAULT_ADMIN_USERNAME=${DEFAULT_ADMIN_USERNAME:-}
+      - DEFAULT_ADMIN_PASSWORD=${DEFAULT_ADMIN_PASSWORD:-}
+      - FLASK_ENV=production
+      - TZ=Asia/Shanghai
+    restart: unless-stopped
